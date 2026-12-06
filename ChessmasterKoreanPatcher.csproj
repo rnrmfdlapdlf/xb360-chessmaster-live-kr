@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>ChessmasterKoreanPatcher</AssemblyName>
+    <RootNamespace>ChessmasterKoreanPatcher</RootNamespace>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <!-- 출력은 imas·EDF처럼 bin\Release\ 바로 아래(프레임워크 이름 폴더 없이). -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 빌드할 때마다 그날 날짜(YYMMDD)를 버전으로 넣는다. 화면 제목 옆에 "v" + 이 값으로 표시된다. -->
+    <InformationalVersion>$([System.DateTime]::Now.ToString('yyMMdd'))</InformationalVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\brand-icon.png" LogicalName="ChessmasterKoreanPatcher.BrandIcon.png" />
+  </ItemGroup>
+
+</Project>
